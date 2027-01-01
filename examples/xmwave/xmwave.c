@@ -12,7 +12,7 @@
 #include <string.h>
 #include <xm.h>
 
-#define WAVE_SAMPLE_RATE 48000
+#define WAVE_SAMPLE_RATE 44100
 
 struct RiffHeader {
     char ChunkID[4];
@@ -74,7 +74,6 @@ int main(int argc, char** argv) {
     xm_prescan_data_t* p;
     xm_context_t* ctx;
 
-    int PCMsample;
 
     if (argc != 3) {
         name = strrchr(argv[0], '\\');
@@ -165,11 +164,10 @@ int main(int argc, char** argv) {
         xm_generate_samples_noninterleaved(ctx, float_buffer, float_buffer, 30);
         for (i = 0; i < 30; i++) {
             /* clamping to avoid clipping or glitches on Win98 fast math */
-            PCMsample = (float_buffer[i] * 32768);
-            if (PCMsample > 32767) {PCMsample = 32767;}
-            else if (PCMsample < -32768) {PCMsample = -32768;}
-
-            short_buffer[i] = (short)PCMsample;
+            float PCMsample = float_buffer[i] * 32768.0f;
+            if (PCMsample > 32767.0f) { short_buffer[i] = 32767; }
+            else if (PCMsample < -32768.0f) { short_buffer[i] = -32768; }
+            else { short_buffer[i] = (short) PCMsample; }
         }
 
         if(fwrite(short_buffer, sizeof(short), 30, fptr) < 30) {
