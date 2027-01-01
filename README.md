@@ -170,11 +170,11 @@ Examples
 * `libxmize`: an auxiliary tool to use various libxm features. Run `libxmize`
   without any arguments for usage instructions.
 
-* `xmwave` is a CLI program written for this libxm fork. It takes a tracker file as input, 
+* `xmwave`: a CLI program written for this libxm fork. It takes a tracker file as input, 
   and converts and saves it to a (16-bit PCM, 44.1kHz, mono) `.wav` file. 
   * Usage: `xmwave path\to\file.xm  path\to\output.wav`
 
-* `xmplay-win`, CLI audio playback program written for Windows. It takes a tracker file as input, 
+* `xmplay`: a CLI audio playback program written for Windows. It takes a tracker file as input, 
   and plays it as 16-bit PCM at 44.1kHz stereo output. It is based on David Overton's tutorials. 
   But to avoid any possible copyright troubles, I avoided looking at the code. 
 
