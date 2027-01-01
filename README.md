@@ -71,20 +71,20 @@ In particular,
 
 
 The same disclaimers of libxm shown above applies to libxm-windows as well. 
-Plus, 
+Plus: 
 
-* It is not the best port to C89. It was done somewhat lazily, moving all declarations to the top
-  of the functions, even where it was not needed. There were better ways available, but I wanted
-  to avoid analyzing the code more than I needed to. I needed something that worked first, not
-  something that was fast. And something that can work on more compilers than just `msvc`. 
+* It did not begin as the best port to C89. It was done somewhat lazily, moving all declarations 
+  to the start of the scopes. There may be better ways available, but I wanted to avoid analyzing 
+  the code more than I needed to. I needed something that worked first, not something that was 
+  necessarily the fastest. Plus, it has to work on more compilers than just `MSVC`. 
 
-* While it can be compiled with `msvc`, it is at the cost of some possible optimisations being lost. 
+* While it can now be compiled with `MSVC`, it is at the cost of some possible optimisations being lost. 
   Lack of attributes and hinting to the compiler and what not. 
   
 * Since the original project uses `float`s so extensively, it may be slow(er) on older computers.
 
 * This fork is not thoroughly tested. It has been tested with [one .xm file](https://opengameart.org/content/mammoth) so far. It was only tested on 
-  `msvc`, and `clang` in VS 2026. I have yet to compare the dumped contexts between Linux and Windows builds. 
+  `MSVC`, and `Clang` in VS 2026. I have yet to compare the dumped contexts between Linux and Windows builds. 
 
 Building with CMake
 ========
@@ -170,12 +170,16 @@ Examples
 * `libxmize`: an auxiliary tool to use various libxm features. Run `libxmize`
   without any arguments for usage instructions.
 
-* A sort of replacement for `libxmtoau` is planned. As it cannot be ported easily to Windows. 
-  And any CLI players I wrote so far are too finicky on Windows 98.
-  
 * `xmwave` is a CLI program written for this libxm fork. It takes a tracker file as input, 
-  and converts and saves it to a (16-bit PCM, 48kHz, mono) `.wav` file. 
+  and converts and saves it to a (16-bit PCM, 44.1kHz, mono) `.wav` file. 
   * Usage: `xmwave path\to\file.xm  path\to\output.wav`
+
+* `xmplay-win`, CLI audio playback program written for Windows. It takes a tracker file as input, 
+  and plays it as 16-bit PCM at 44.1kHz stereo output. It is based on David Overton's tutorials. 
+  But to avoid any possible copyright troubles, I avoided looking at the code. 
+
+* An implementation for `libxmtoau` is planned. 
+  
 
 
 Here are some interesting modules, most showcase unusual or advanced
@@ -228,7 +232,9 @@ Thanks
 
 Thanks to:
 
-* Romain "Artefact2" Dalmaso <artefact2@gmail.com>, for creating his wonderful project. 
+* Romain "Artefact2" Dalmaso <artefact2@gmail.com>, for creating his wonderful project;
+
+* David Overton, for his tutorial on audio playback on Windows;
 
 * Thunder <kurttt@sfu.ca>, for writing the `modfil10.txt` file;
 
